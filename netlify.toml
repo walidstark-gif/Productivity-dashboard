@@ -1,35 +1,11 @@
-functionsDirectory = "/opt/build/repo/netlify/functions"
-functionsDirectoryOrigin = "default"
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
-plugins = []
-headers = []
-redirects = []
 
 [build]
-publish = "/opt/build/repo/public"
-publishOrigin = "config"
-functions = "/opt/build/repo/netlify/functions"
-
-  [build.environment]
-
-  [build.processing]
-
-    [build.processing.css]
-
-    [build.processing.html]
-
-    [build.processing.images]
-
-    [build.processing.js]
-
-  [build.services]
-
-[database]
-
-  [database.migrations]
-  path = "/opt/build/repo/netlify/database/migrations"
+publish = "public"
 
 [functions]
+directory = "netlify/functions"
+node_bundler = "esbuild"
 
-  [functions."*"]
-  node_bundler = "esbuild"
+[database.migrations]
+path = "netlify/database/migrations"

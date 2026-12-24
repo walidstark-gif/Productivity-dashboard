@@ -76,6 +76,7 @@ let snapshot = null;
 let lastFocusCount = null;
 let requestNumber = 0;
 let loading = true;
+let hasLoaded = false;
 let saving = false;
 let viewError = false;
 let filter = "all";
@@ -102,12 +103,13 @@ function updateControls() {
   });
   const atFirstDay = activeDay <= "1900-01-01";
   const atLastDay = activeDay >= "9999-12-31";
-  $("day-prev").disabled = saving || atFirstDay;
-  $("day-next").disabled = saving || atLastDay;
-  $("day-today").disabled = saving || activeDay === today;
+  const navigationLocked = saving || (loading && !hasLoaded);
+  $("day-prev").disabled = navigationLocked || atFirstDay;
+  $("day-next").disabled = navigationLocked || atLastDay;
+  $("day-today").disabled = navigationLocked || activeDay === today;
   $("load-retry").disabled = loading || saving;
   $("week").querySelectorAll("button").forEach((control) => {
-    control.disabled = saving || control.dataset.day.length !== 10 ||
+    control.disabled = navigationLocked || control.dataset.day.length !== 10 ||
       control.dataset.day < "1900-01-01" || control.dataset.day > "9999-12-31";
   });
 }
@@ -318,6 +320,7 @@ async function loadDay(day, focusWeek = false) {
   try {
     const result = await api(day);
     if (request !== requestNumber) return;
+    hasLoaded = true;
     if (lastFocusCount?.day === day) {
       result.sessions = Math.max(result.sessions, lastFocusCount.sessions);
     }
