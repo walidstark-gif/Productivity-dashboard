@@ -393,7 +393,7 @@ dialog fieldset { border: 0; margin: 12px 0 0; padding: 0; min-width: 0; }
     position: static; width: auto; display: flex; flex-direction: row; justify-content: space-between;
     gap: 8px; align-items: center; padding: 9px 13px;
   }
-  .brand { gap: 7px; font-size: 20px; }
+  .brand { gap: 7px; font-size: 20px; margin: 0; }
   .brand-mark { width: 31px; height: 31px; font-size: 19px; border-radius: 8px; }
   .brand > span + span { position: static; clip-path: none; width: auto; height: auto; overflow: visible; }
   .sidebar-nav { display: flex; gap: 4px; }
